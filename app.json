@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "Flick",
+    "slug": "SwipePhotos",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "flick",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.flick.photos",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Flick needs access to your photos so you can swipe through your camera roll and clean it up.",
+        "NSPhotoLibraryAddUsageDescription": "Flick needs permission to update your library when you delete photos you no longer want."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF9EF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.flick.photos"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFF9EF",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Flick needs access to your photos so you can swipe through your camera roll and clean it up.",
+          "savePhotosPermission": "Flick needs permission to update your library when you delete photos you no longer want.",
+          "isAccessMediaLocationEnabled": true,
+          "preventAutomaticLimitedAccessAlert": true,
+          "granularPermissions": ["photo"]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
