@@ -1,5 +1,7 @@
+import { memo } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Image, type ImageContentFit } from 'expo-image';
+import { ImageOff } from 'lucide-react-native';
 
 import { useDisplayUri } from '@/hooks/useDisplayUri';
 import { colors } from '@/theme';
@@ -12,13 +14,13 @@ interface LibraryImageProps {
   priority?: 'low' | 'normal' | 'high';
 }
 
-export function LibraryImage({
+export const LibraryImage = memo(function LibraryImage({
   photo,
   contentFit = 'contain',
   accessibilityLabel,
   priority = 'normal',
 }: LibraryImageProps) {
-  const { uri, loading } = useDisplayUri(photo);
+  const { uri, loading, failed, onError } = useDisplayUri(photo);
 
   return (
     <View style={styles.fill}>
@@ -31,17 +33,23 @@ export function LibraryImage({
           recyclingKey={photo.id}
           priority={priority}
           transition={120}
+          onError={onError}
           accessibilityLabel={accessibilityLabel}
         />
       ) : null}
-      {loading && !uri ? (
-        <View style={styles.loading} accessibilityLabel="Loading photo">
+      {loading ? (
+        <View style={styles.status} accessibilityLabel="Loading photo">
           <ActivityIndicator color={colors.electricBlue} />
+        </View>
+      ) : null}
+      {failed ? (
+        <View style={styles.status} accessibilityLabel="Photo could not be loaded">
+          <ImageOff color={colors.mutedGray} size={28} />
         </View>
       ) : null}
     </View>
   );
-}
+});
 
 const overlay = {
   position: 'absolute' as const,
@@ -61,7 +69,7 @@ const styles = StyleSheet.create({
   image: {
     ...overlay,
   },
-  loading: {
+  status: {
     ...overlay,
     alignItems: 'center',
     justifyContent: 'center',

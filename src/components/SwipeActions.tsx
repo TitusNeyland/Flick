@@ -1,16 +1,18 @@
 import { type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Check, Trash2, Undo2 } from 'lucide-react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { lightImpact } from '@/services/haptics';
-import { colors, shadows, springs } from '@/theme';
+import { colors, s, springs } from '@/theme';
+
+import { Icon } from './ui/Icon';
 
 interface CircleButtonProps {
   onPress: () => void;
   disabled?: boolean;
   size: number;
   backgroundColor: string;
+  bordered?: boolean;
   accessibilityLabel: string;
   children: ReactNode;
 }
@@ -20,6 +22,7 @@ function CircleButton({
   disabled = false,
   size,
   backgroundColor,
+  bordered = false,
   accessibilityLabel,
   children,
 }: CircleButtonProps) {
@@ -50,8 +53,8 @@ function CircleButton({
       <Animated.View
         style={[
           styles.circle,
-          shadows.button,
-          { width: size, height: size, borderRadius: size / 2, backgroundColor },
+          { width: s(size), height: s(size), borderRadius: s(size) / 2, backgroundColor },
+          bordered && styles.bordered,
           disabled && styles.disabled,
           style,
         ]}
@@ -80,35 +83,32 @@ export function SwipeActions({
   return (
     <View style={styles.row}>
       <CircleButton
-        size={68}
-        backgroundColor={colors.vibrantCoral}
+        size={64}
+        backgroundColor={colors.coral}
         onPress={onDelete}
         disabled={disabled}
         accessibilityLabel="Delete photo"
       >
-        <Trash2 color={colors.pureWhite} size={28} strokeWidth={2.4} />
+        <Icon name="x" size={30} color={colors.white} strokeWidth={2.5} />
       </CircleButton>
       <CircleButton
-        size={52}
-        backgroundColor={colors.pureWhite}
+        size={49}
+        backgroundColor={colors.white}
+        bordered
         onPress={onUndo}
-        disabled={disabled || !canUndo}
+        disabled={!canUndo}
         accessibilityLabel="Undo last decision"
       >
-        <Undo2
-          color={canUndo ? colors.darkCharcoal : colors.disabledText}
-          size={22}
-          strokeWidth={2.4}
-        />
+        <Icon name="undo" size={22} color={colors.iconMuted} strokeWidth={1.9} />
       </CircleButton>
       <CircleButton
-        size={68}
-        backgroundColor={colors.freshLime}
+        size={64}
+        backgroundColor={colors.lime}
         onPress={onKeep}
         disabled={disabled}
         accessibilityLabel="Keep photo"
       >
-        <Check color={colors.limeInk} size={30} strokeWidth={2.8} />
+        <Icon name="check" size={31} color={colors.keepCheck} strokeWidth={2.6} />
       </CircleButton>
     </View>
   );
@@ -119,13 +119,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 22,
-    paddingTop: 8,
-    paddingBottom: 4,
+    gap: s(25),
   },
   circle: {
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  bordered: {
+    borderWidth: 1,
+    borderColor: '#ECE9E5',
   },
   disabled: {
     opacity: 0.45,

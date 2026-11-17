@@ -12,6 +12,7 @@ import { useSession } from '@/hooks/useSession';
 import { openSystemSettings } from '@/features/media-library/permissions';
 import { colors, typography } from '@/theme';
 import { APP_NAME } from '@/utils/constants';
+import { routes } from '@/utils/routes';
 
 export default function WelcomeScreen() {
   const { requestAccess, completeOnboarding, permission } = useSession();
@@ -26,7 +27,7 @@ export default function WelcomeScreen() {
 
     if (result.access === 'granted' || result.access === 'limited') {
       completeOnboarding();
-      router.replace('/swipe');
+      router.replace(routes.home);
     }
   };
 

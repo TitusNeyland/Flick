@@ -1,5 +1,6 @@
 export type {
   CollectionKind,
+  CustomSource,
   PhotoAsset,
   PhotoCollection,
   PhotoPage,
@@ -10,8 +11,10 @@ export type {
   PermissionAccess,
   PermissionSnapshot,
   PersistedSession,
+  PersistedSessionV1,
   ScreenStatus,
   SessionProgress,
+  SortOrder,
   SwipeAction,
   SwipeDecision,
 } from './session';

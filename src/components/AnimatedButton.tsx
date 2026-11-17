@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'rea
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { lightImpact } from '@/services/haptics';
-import { colors, radii, springs, typography } from '@/theme';
+import { colors, s, springs, typography } from '@/theme';
 
 interface AnimatedButtonProps {
   label: string;
@@ -77,9 +77,9 @@ export function AnimatedButton({
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 56,
-    borderRadius: radii.md,
-    paddingHorizontal: 22,
+    minHeight: s(44),
+    borderRadius: s(12),
+    paddingHorizontal: s(14),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

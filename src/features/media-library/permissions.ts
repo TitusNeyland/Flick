@@ -3,22 +3,25 @@ import {
   getPermissionsAsync,
   presentPermissionsPickerAsync,
   requestPermissionsAsync,
+  type GranularPermission,
 } from 'expo-media-library/legacy';
 
 import type { PermissionSnapshot } from '@/types';
 
+const MEDIA: GranularPermission[] = ['photo', 'video'];
+
 export async function readPhotoPermission(): Promise<PermissionSnapshot> {
-  const response = await getPermissionsAsync(false, ['photo']);
+  const response = await getPermissionsAsync(false, MEDIA);
   return toSnapshot(response.status, response.accessPrivileges, response.canAskAgain);
 }
 
 export async function requestPhotoPermission(): Promise<PermissionSnapshot> {
-  const response = await requestPermissionsAsync(false, ['photo']);
+  const response = await requestPermissionsAsync(false, MEDIA);
   return toSnapshot(response.status, response.accessPrivileges, response.canAskAgain);
 }
 
 export async function expandLimitedSelection(): Promise<void> {
-  await presentPermissionsPickerAsync(['photo']);
+  await presentPermissionsPickerAsync(['photo', 'video']);
 }
 
 export async function openSystemSettings(): Promise<void> {

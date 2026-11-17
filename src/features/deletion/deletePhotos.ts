@@ -1,7 +1,13 @@
 import * as MediaLibrary from 'expo-media-library/legacy';
 
+import { reconcileDeletion } from '@/domain/history';
 import { assetStillExists } from '@/services/photoService';
-import type { DeleteOutcome } from '@/types';
+
+export type NativeDeleteOutcome =
+  | { status: 'success'; deletedIds: string[] }
+  | { status: 'partial'; deletedIds: string[]; remainingIds: string[] }
+  | { status: 'cancelled' }
+  | { status: 'failed'; message: string; remainingIds: string[] };
 
 function isCancelError(error: unknown): boolean {
   const message = error instanceof Error ? error.message.toLowerCase() : String(error).toLowerCase();
@@ -13,25 +19,10 @@ function isCancelError(error: unknown): boolean {
   );
 }
 
-async function reconcile(ids: string[]): Promise<{ deletedIds: string[]; remainingIds: string[] }> {
-  const deletedIds: string[] = [];
-  const remainingIds: string[] = [];
+const reconcile = (ids: string[]) => reconcileDeletion(ids, assetStillExists);
 
-  await Promise.all(
-    ids.map(async (id) => {
-      const exists = await assetStillExists(id);
-      if (exists) {
-        remainingIds.push(id);
-      } else {
-        deletedIds.push(id);
-      }
-    }),
-  );
-
-  return { deletedIds, remainingIds };
-}
-
-export async function deletePhotos(assetIds: string[]): Promise<DeleteOutcome> {
+/** Calls the OS delete API, then checks every id against the library to report what is gone. */
+export async function deletePhotos(assetIds: string[]): Promise<NativeDeleteOutcome> {
   const uniqueIds = [...new Set(assetIds)];
   if (uniqueIds.length === 0) {
     return { status: 'success', deletedIds: [] };

@@ -1,41 +1,25 @@
 import { type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { colors, typography } from '@/theme';
-import { APP_NAME } from '@/utils/constants';
+import { gutter } from '@/theme';
+
+import { SettingsButton, TopRow, Wordmark } from './ui/ScreenHeader';
 
 interface AppHeaderProps {
   right?: ReactNode;
-  onWordmarkPress?: () => void;
 }
 
-export function AppHeader({ right, onWordmarkPress }: AppHeaderProps) {
+/** Top row for the three tab screens: the Flick wordmark and the settings control. */
+export function AppHeader({ right }: AppHeaderProps) {
   return (
     <View style={styles.row}>
-      <Pressable
-        onPress={onWordmarkPress}
-        disabled={!onWordmarkPress}
-        accessibilityRole="text"
-        accessibilityLabel={`${APP_NAME} home`}
-      >
-        <Text style={styles.wordmark}>{APP_NAME}</Text>
-      </Pressable>
-      <View>{right}</View>
+      <TopRow left={<Wordmark />} right={right ?? <SettingsButton />} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: {
-    paddingHorizontal: 20,
-    paddingTop: 4,
-    paddingBottom: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  wordmark: {
-    ...typography.wordmark,
-    color: colors.electricBlue,
+    paddingHorizontal: gutter,
   },
 });
